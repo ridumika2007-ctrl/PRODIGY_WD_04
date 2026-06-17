@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-dark: #000714;
+  --color-navy-medium: #051b3c;
+  --color-navy-light: #163a75;
+  --color-navy-shining: #1e5bb5;
+}
+
+/* Global transitions and alignments */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Custom modern scrollbar for shining navy blue layout */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000511; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: #051a3a; 
+  border-radius: 99px;
+  border: 2px solid #000511;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #11366c; 
+}
+
+/* Custom high-contrast highlighting selections themed in glowing navy */
+::selection {
+  background-color: rgba(30, 91, 181, 0.35); 
+  color: #ffffff;
+}
+
+.darkSelection::selection {
+  background-color: rgba(30, 91, 181, 0.45); 
+  color: #ffffff;
+}
+
+/* Glowing/shining keyframes for the simple elegant navy blue backgrounds */
+.shining-navy-bg {
+  background: radial-gradient(circle at 50% 50%, #031435 0%, #000a1f 60%, #000208 100%);
+  background-size: 200% 200%;
+  animation: shineAnimation 12s ease infinite;
+}
+
+.shining-navy-bg-light {
+  background: radial-gradient(circle at 50% 50%, #f0f5ff 0%, #f8faff 65%, #ffffff 100%);
+}
+
+@keyframes shineAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Base body styles */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typing indicator keyframes */
+@keyframes typing-pulse {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.animate-typing {
+  animation: typing-pulse 0.75s step-end infinite;
+}
